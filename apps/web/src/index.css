@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #171717;
+  background:
+    radial-gradient(circle at top left, rgba(15, 124, 89, 0.12), transparent 32%),
+    radial-gradient(circle at right center, rgba(194, 230, 216, 0.6), transparent 25%),
+    #f5f4ef;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Manrope, ui-sans-serif, system-ui;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.grid-fade {
+  background-image:
+    linear-gradient(rgba(23, 23, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 23, 23, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

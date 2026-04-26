@@ -1,0 +1,22 @@
+{
+  "name": "mcp-switchyard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:manager\" \"npm run dev:mcp\" \"npm run dev:web\"",
+    "dev:manager": "npm run dev -w @mcp-switchyard/manager",
+    "dev:mcp": "npm run dev -w @mcp-switchyard/mcp-service",
+    "dev:web": "npm run dev -w @mcp-switchyard/web",
+    "build": "npm run build -w @mcp-switchyard/web",
+    "start:manager": "npm run start -w @mcp-switchyard/manager",
+    "start:mcp": "npm run start -w @mcp-switchyard/mcp-service"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

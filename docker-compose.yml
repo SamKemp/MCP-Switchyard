@@ -1,0 +1,30 @@
+services:
+  manager:
+    build:
+      context: .
+      dockerfile: apps/manager/Dockerfile
+    environment:
+      MANAGER_PORT: ${MANAGER_PORT:-3000}
+      MCP_PUBLIC_BASE_URL: ${MCP_PUBLIC_BASE_URL:-http://localhost:4100}
+      REGISTRY_FILE: /app/data/servers.json
+      TOKEN_STORE_FILE: /app/data/tokens.json
+      STATIC_DIR: /app/apps/web/dist
+    ports:
+      - "${MANAGER_PORT:-3000}:3000"
+    volumes:
+      - ./data:/app/data
+
+  mcp-service:
+    build:
+      context: .
+      dockerfile: apps/mcp-service/Dockerfile
+    environment:
+      MCP_PORT: ${MCP_PORT:-4100}
+      MCP_PUBLIC_BASE_URL: ${MCP_PUBLIC_BASE_URL:-http://localhost:4100}
+      MANAGER_PUBLIC_BASE_URL: ${MANAGER_PUBLIC_BASE_URL:-http://localhost:3000}
+      REGISTRY_FILE: /app/data/servers.json
+      TOKEN_STORE_FILE: /app/data/tokens.json
+    ports:
+      - "${MCP_PORT:-4100}:4100"
+    volumes:
+      - ./data:/app/data
