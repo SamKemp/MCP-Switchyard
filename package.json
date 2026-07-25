@@ -17,6 +17,6 @@
     "start:mcp": "npm run start -w @mcp-switchyard/mcp-service"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.2.4"
   }
 }
